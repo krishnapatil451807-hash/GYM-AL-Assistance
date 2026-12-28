@@ -3,47 +3,139 @@ import streamlit as st
 
 def render_login_wall():
 
-    st.title("AI Real-time GYM Trainer")
-    st.markdown("### Welcome! Please login to start.")
 
-    with st.form("login_form", clear_on_submit=False):
+    st.markdown("""
+    <style>
 
-        username = st.text_input(
-            "Username",
-            placeholder="Enter username"
+    .stApp {
+        background: linear-gradient(
+            135deg,
+            #090909 0%,
+            #171717 55%,
+            #24200d 100%
+        );
+        color: #ffffff;
+    }
+
+    .gym-title {
+        text-align: center;
+        color: #FFD700;
+        font-size: clamp(20px, 3vw, 32px);
+        font-weight: 800;
+        white-space: nowrap;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+    }
+
+    .gym-subtitle {
+        text-align: center;
+        color: #bdbdbd;
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    /* Login button */
+    div.stFormSubmitButton > button {
+        background: linear-gradient(
+            90deg,
+            #FFD700,
+            #FACC15
+        );
+        color: #111111;
+        border: none;
+        border-radius: 10px;
+        font-weight: 700;
+        transition: 0.3s;
+    }
+
+    div.stFormSubmitButton > button:hover {
+        background: #EAB308;
+        color: #000000;
+        transform: translateY(-2px);
+    }
+
+    /* Input fields */
+    div[data-baseweb="input"] {
+        border-radius: 10px;
+    }
+
+    /* Form card */
+    div[data-testid="stForm"] {
+        background: rgba(24, 24, 24, 0.95);
+        border: 1px solid #4a3f12;
+        border-radius: 14px;
+        padding: 12px 18px;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
+
+    # Centered layout
+    left, center, right = st.columns([1, 3, 1])
+
+    with center:
+
+        st.markdown(
+            '<div class="gym-title"> AI GYM TRAINER</div>',
+            unsafe_allow_html=True
         )
 
-        password = st.text_input(
-            "Password",
-            placeholder="Enter password",
-            type="password"
+        st.markdown(
+            '<div class="gym-subtitle">'
+            'Your Smart Fitness Companion'
+            '</div>',
+            unsafe_allow_html=True
         )
 
-        submit_button = st.form_submit_button(
-            "Login",
-            use_container_width=True
-        )
+        st.markdown("### Let's Go")
+        st.caption("Enter your details to start your workout.")
 
-    if submit_button:
+        with st.form("login_form"):
 
-        if not username.strip():
-            st.error("Username cannot be empty.")
-            return False
+            username = st.text_input(
+                "Username",
+                placeholder="Enter your username"
+            )
 
-        if not password:
-            st.error("Password cannot be empty.")
-            return False
+            password = st.text_input(
+                "Password",
+                type="password",
+                placeholder="Enter your password"
+            )
 
-        if username == "admin" and password == "admin123":
+            submit_button = st.form_submit_button(
+                "START WORKOUT",
+                use_container_width=True
+            )
 
-            st.session_state["user_id"] = username
-            st.session_state["username"] = username
+        if submit_button:
+
+            if not username.strip():
+                st.error("Please enter your username.")
+                return False
+
+            if not password.strip():
+                st.error("Please enter your password.")
+                return False
+
+            st.session_state["username"] = username.strip()
+            st.session_state["user_id"] = username.strip()
             st.session_state["authenticated"] = True
 
-            st.success("Login successful!")
             st.rerun()
 
-        else:
-            st.error("Invalid username or password.")
+        st.markdown(
+            """
+            <p style="
+                text-align:center;
+                color:#a3a3a3;
+                margin-top:25px;
+                font-size:13px;
+            ">
+                TRAIN SMART • STAY STRONG • BE CONSISTENT
+            </p>
+            """,
+            unsafe_allow_html=True
+        )
 
     return False
