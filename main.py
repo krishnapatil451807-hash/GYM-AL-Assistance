@@ -37,6 +37,8 @@ def main():
 
             st.markdown("")
 
+            start_session_button = st.button("Start Workout", width="stretch", key="start_session_button")
+
 
 
     
