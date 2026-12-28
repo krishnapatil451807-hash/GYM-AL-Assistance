@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+.env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database
+Main App/data.db
+
+# Logs
+*.log
+# Virtual Environment
+venv/
+.venv/
+
+# Environment Variables (Secrets)
+.env
+.env.*
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Python Build Files
+build/
+dist/
+*.egg-info/
+
+# IDE Files
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# Testing and Cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Machine Learning Models (Generated Files)
+*.pkl
+*.joblib
+*.h5
+*.keras
+*.pt
+*.pth
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
