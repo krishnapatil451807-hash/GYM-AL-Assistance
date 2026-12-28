@@ -1,6 +1,8 @@
 import streamlit as st
 from services.state.session_defaults import initial_session_defaults
 from services.auth.login_wall import render_login_wall
+from services.config.workout_config import EXERCISE_OPTIONS
+
 
 def main():
     st.set_page_config(
@@ -16,12 +18,25 @@ def main():
 
     workout_started = st.session_state.get("workout_started", False)
     with st.sidebar:
-        st.title("Apna AI Coach")
+        st.title("AI Coach")
 
         if st.session_state.get("username"):
             st.caption(f"Login as {st.session_state.username}")
 
         st.divider()
+
+        st.subheader("Workout Plan")
+
+        if not workout_started:
+            plan_exercise = st.selectbox("Exercise", options=EXERCISE_OPTIONS, key="plan_exercise")
+
+
+            plan_sets = st.number_input("Sets", min_value=0, max_value=50, key="plan_sets", step=1)
+
+            plan_reps = st.number_input("Reps per Set", min_value=0, max_value=50, key="plan_reps", step=1)
+
+            st.markdown("")
+
 
 
     
