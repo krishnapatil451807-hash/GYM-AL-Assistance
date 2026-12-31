@@ -15,6 +15,12 @@ def initial_session_defaults():
         "set_cycle_started_at": 0.0,
         "last_exercise_type": "Squats",
 
+        # Workout plan (set before starting)
+        "workout_started": False,
+        "plan_exercise": "Squats",
+        "plan_sets": 3,
+        "plan_reps": 10,
+
 
     }
 
