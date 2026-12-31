@@ -39,6 +39,20 @@ def main():
 
             start_session_button = st.button("Start Workout", width="stretch", key="start_session_button")
 
+            if start_session_button:
+                st.session_state["workout_strated"]=True
+                st.rerun()
+        else:
+            exercise = st.session_state.get("exercise_type")
+            sets = st.session_state.get("target_sets")
+            reps = st.session_state.get("reps_per_set")
+
+            st.info(f"**{exercise}** -- {sets} Sets / {reps} Reps")
+
+            end_session_button = st.button("End Workout", key="end_session_button", width="stretch")
+
+            if end_session_button:
+                st.session_state.workout_started = False
 
 
     
