@@ -39,3 +39,32 @@ def init_db() -> None:
             """
         )
 
+
+def get_user(username: str) -> sqlite3.Row:
+    conn = _get_connection()
+
+    return conn.execute(
+        "SELECT * FROM users WHERE username = ?", (username,)
+    ).fetchone()
+
+
+def create_user(username: str) -> sqlite3.Row:
+    conn = _get_connection()
+    
+    with conn:
+        conn.execute(
+            "INSERT INTO users (username) VALUES (?)", (username,)
+        )
+
+    return get_user(username) 
+
+
+def get_or_create_user(username: str) -> sqlite3.Row:
+    user = get_user(username)
+
+    if user is None:
+        user = create_user(username)
+    
+    return user
+
+
