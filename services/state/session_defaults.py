@@ -21,7 +21,22 @@ def initial_session_defaults():
         "plan_sets": 3,
         "plan_reps": 10,
 
+        # Common Angles
+        "knee_angle": 0,
+        "back_angle": 0,
+        "elbow_angle": 0,
+        "front_knee_angle": 0,
+        "torso_angle": 0,
 
+        # Status fields
+        "depth_status": "N/A",
+        "body_alignment": "N/A",
+        "hip_status": "N/A",
+        "shoulder_status": "N/A",
+        "swing_status": "N/A",
+        "extension_status": "N/A",
+        "back_arch_status": "N/A",
+        "balance_status": "N/A",
     }
 
     for key, value in defaults.items():
