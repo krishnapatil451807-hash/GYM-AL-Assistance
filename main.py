@@ -75,6 +75,7 @@ def main():
         },
         async_processing=True
         )
+    st.markdown("#### Workout History")
     
 
 
