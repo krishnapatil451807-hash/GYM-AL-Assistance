@@ -70,3 +70,8 @@ Thumbs.db
 .venv/
 venv/
 __pycache__/
+
+data.db
+*.db
+desktop.ini
+Thumbs.db
