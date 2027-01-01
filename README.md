@@ -170,6 +170,11 @@ Camera permissions and user information should be handled according to the appli
 
 ---
 
+## 📚 Detailed Documentation
+
+- **[Backend Documentation](docs/backend.md)** — Package structure, detectors & thresholds, auth/password hashing, SQLite persistence, voice coaching, and test commands.
+- **[Frontend Documentation](docs/frontend.md)** — Streamlit screens (login, planner, live camera workout), WebRTC flow, metrics/history UI, and run commands.
+
 ## 📌 Project Information
 
 **Project:** AI Gym Trainer
