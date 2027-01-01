@@ -152,6 +152,17 @@ Additional technical documentation can be maintained in the `docs/` directory:
 - **Coaching System** — Feedback generation and workout guidance.
 
 ---
+## 🐛 Troubleshooting
+
+| Problem | Possible Solution |
+|---|---|
+| Camera not detected | Check camera permissions and device availability |
+| Module not found | Install dependencies in the active virtual environment |
+| Application not starting | Verify the entry-point file and configuration |
+| Incorrect repetition count | Check exercise detection and stage transition logic |
+| Pose detection issues | Improve lighting and camera positioning |
+
+---
 
 ## 🔐 Privacy & Security
 
@@ -170,3 +181,5 @@ Camera permissions and user information should be handled according to the appli
 ---
 
 *Transforming traditional workout monitoring into an intelligent, computer-vision-assisted fitness experience.*
+
+
