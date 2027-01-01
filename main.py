@@ -18,7 +18,7 @@ def main():
     inject_local_font(os.path.join(os.getcwd(), "static", "AdobeClean.otf"), "AdobeClean")
 
     init_db()
-    
+
     if not render_login_wall():
         return 
 
@@ -48,7 +48,7 @@ def main():
             start_session_button = st.button("Start Workout", width="stretch", key="start_session_button")
 
             if start_session_button:
-                st.session_state["workout_strated"]=True
+                st.session_state["workout_started"]=True
                 st.session_state["exercise_type"] = plan_exercise
                 st.session_state["target_sets"] = plan_sets
                 st.session_state["reps_per_set"] = plan_reps
