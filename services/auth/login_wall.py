@@ -1,5 +1,6 @@
 import streamlit as st
 from services.persistence.exercise_repository import get_or_create_user
+from services.persistence.exercise_repository import authenticate_user
 
 def render_login_wall():
     if st.session_state.get("authenticated") and st.session_state.get("username"):
@@ -119,7 +120,11 @@ def render_login_wall():
                 st.error("Please enter your password.")
                 return False
 
-            user  = get_or_create_user(username)
+            user = authenticate_user(username.strip(), password)
+
+            if user is None:
+                st.error("Incorrect password for this username.")
+                return False
             st.session_state["username"] = user["username"]
             st.session_state["user_id"] = user["id"]
             st.session_state["authenticated"] = True
